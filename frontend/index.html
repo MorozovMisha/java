@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankManager Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* AUTH PAGE */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .auth-header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #efefef;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .form-hidden {
+            display: none;
+        }
+
+        /* MAIN APP */
+        .app {
+            display: flex;
+            min-height: 100vh;
+            background: #f0f2f5;
+        }
+
+        .app.hidden {
+            display: none;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .nav-item {
+            display: block;
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #f0f0f0;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-logout:hover {
+            background: #ff5252;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .content h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* DASHBOARD */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ITEMS */
+        .items-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #667eea;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .item-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .info-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 12px;
+            padding: 50px 20px;
+            text-align: center;
+            color: #999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 10px;
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 15px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- AUTH PAGE -->
+<div id="authPage" class="auth-container">
+    <div class="auth-card">
+        <!-- LOGIN FORM -->
+        <div id="loginForm">
+            <div class="auth-header">
+                <h1>🏦 BankManager</h1>
+                <p>Вход в личный кабинет</p>
+            </div>
+
+            <form id="loginFormElement" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Логин:</label>
+                    <input type="text" id="loginUsername" placeholder="Введите логин" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="loginPassword" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+                <div class="auth-divider">или</div>
+                <button type="button" class="btn btn-secondary" onclick="showRegister()">
+                    Создать аккаунт
+                </button>
+            </form>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="registerForm" class="form-hidden">
+            <div class="auth-header">
+                <h1>🏦 BankManager</h1>
+                <p>Создание нового аккаунта</p>
+            </div>
+
+            <form id="registerFormElement" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>ФИО:</label>
+                    <input type="text" id="regFullName" placeholder="Иван Петров" required>
+                </div>
+                <div class="form-group">
+                    <label>Логин:</label>
+                    <input type="text" id="regUsername" placeholder="ivan_petrov" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="regEmail" placeholder="ivan@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 8 символов" required>
+                </div>
+                <div class="form-group">
+                    <label>Подтвердить пароль:</label>
+                    <input type="password" id="regPassword2" placeholder="Повторите пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                <div class="auth-divider">или</div>
+                <button type="button" class="btn btn-secondary" onclick="showLogin()">
+                    У меня есть аккаунт
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="app hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">🏦 BankManager</div>
+        <button class="nav-item active" onclick="switchSection('dashboard', event)">📊 Обзор</button>
+        <button class="nav-item" onclick="switchSection('accounts', event)">💳 Счета</button>
+        <button class="nav-item" onclick="switchSection('loans', event)">📈 Кредиты</button>
+        <button class="nav-item" onclick="switchSection('deposits', event)">💰 Депозиты</button>
+        <button class="nav-item" onclick="switchSection('payments', event)">💸 Платежи</button>
+        <button class="nav-item" onclick="switchSection('profile', event)">👤 Профиль</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h3>BankManager Pro</h3>
+            <div class="topbar-user">
+                <span id="topbarUsername">Пользователь</span>
+                <button class="btn-logout" onclick="logout()">Выход</button>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="section active">
+                <h2>📊 Обзор</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Всего счетов</div>
+                        <div class="stat-value" id="statsAccounts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Общий баланс</div>
+                        <div class="stat-value" id="statsBalance">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Активные кредиты</div>
+                        <div class="stat-value" id="statsLoans">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Депозиты</div>
+                        <div class="stat-value" id="statsDeposits">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNTS -->
+            <div id="accounts" class="section">
+                <div class="section-header">
+                    <h2>💳 Ваши счета</h2>
+                    <button class="btn-action" onclick="openModal('newAccountModal')">+ Новый счет</button>
+                </div>
+                <div class="items-list" id="accountsList">
+                    <div class="empty-state">
+                        <p>📭 У вас нет счетов. Создайте первый счет!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOANS -->
+            <div id="loans" class="section">
+                <div class="section-header">
+                    <h2>📈 Кредиты</h2>
+                    <button class="btn-action" onclick="openModal('newLoanModal')">+ Подать заявку</button>
+                </div>
+                <div class="items-list" id="loansList">
+                    <div class="empty-state">
+                        <p>📭 У вас нет кредитов. Подайте заявку!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEPOSITS -->
+            <div id="deposits" class="section">
+                <div class="section-header">
+                    <h2>💰 Депозиты</h2>
+                    <button class="btn-action" onclick="openModal('newDepositModal')">+ Открыть депозит</button>
+                </div>
+                <div class="items-list" id="depositsList">
+                    <div class="empty-state">
+                        <p>📭 У вас нет депозитов. Откройте первый депозит!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAYMENTS -->
+            <div id="payments" class="section">
+                <div class="section-header">
+                    <h2>💸 Платежи</h2>
+                    <button class="btn-action" onclick="openModal('newPaymentModal')">+ Новый платеж</button>
+                </div>
+                <div class="items-list" id="paymentsList">
+                    <div class="empty-state">
+                        <p>📭 История платежей пуста</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div id="profile" class="section">
+                <h2>👤 Мой профиль</h2>
+                <div class="item-card" style="max-width: 600px;">
+                    <div class="item-info" style="grid-template-columns: 1fr 1fr;">
+                        <div class="info-field">
+                            <span class="info-label">ФИО</span>
+                            <span class="info-value" id="profileName">-</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" id="profileEmail">-</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Логин</span>
+                            <span class="info-value" id="profileUsername">-</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Телефон</span>
+                            <span class="info-value" id="profilePhone">-</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Адрес</span>
+                            <span class="info-value" id="profileAddress">-</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Статус</span>
+                            <span class="info-value" id="profileStatus">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- NEW ACCOUNT MODAL -->
+<div id="newAccountModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('newAccountModal')">✕</button>
+        <div class="modal-header">➕ Новый счет</div>
+        <form onsubmit="createAccount(event)">
+            <div class="form-group">
+                <label>Тип счета:</label>
+                <select id="accountType" required>
+                    <option value="">Выберите тип</option>
+                    <option value="CHECKING">Текущий счет</option>
+                    <option value="SAVINGS">Сберегательный счет</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Валюта:</label>
+                <select id="accountCurrency" required>
+                    <option value="">Выберите валюту</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="RUB">RUB (₽)</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn-submit">Создать</button>
+                <button type="button" class="btn-cancel" onclick="closeModal('newAccountModal')">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NEW LOAN MODAL -->
+<div id="newLoanModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('newLoanModal')">✕</button>
+        <div class="modal-header">📋 Подать заявку на кредит</div>
+        <form onsubmit="createLoan(event)">
+            <div class="form-group">
+                <label>Сумма кредита:</label>
+                <input type="number" id="loanAmount" placeholder="10000" required>
+            </div>
+            <div class="form-group">
+                <label>Срок (месяцы):</label>
+                <input type="number" id="loanTerm" placeholder="12" required>
+            </div>
+            <div class="form-group">
+                <label>На счет:</label>
+                <select id="loanAccount" required>
+                    <option value="">Выберите счет</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn-submit">Подать заявку</button>
+                <button type="button" class="btn-cancel" onclick="closeModal('newLoanModal')">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NEW DEPOSIT MODAL -->
+<div id="newDepositModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('newDepositModal')">✕</button>
+        <div class="modal-header">💰 Открыть депозит</div>
+        <form onsubmit="createDeposit(event)">
+            <div class="form-group">
+                <label>Сумма:</label>
+                <input type="number" id="depositAmount" placeholder="10000" required>
+            </div>
+            <div class="form-group">
+                <label>Срок (дни):</label>
+                <input type="number" id="depositTerm" placeholder="365" required>
+            </div>
+            <div class="form-group">
+                <label>На счет:</label>
+                <select id="depositAccount" required>
+                    <option value="">Выберите счет</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn-submit">Открыть</button>
+                <button type="button" class="btn-cancel" onclick="closeModal('newDepositModal')">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NEW PAYMENT MODAL -->
+<div id="newPaymentModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('newPaymentModal')">✕</button>
+        <div class="modal-header">💸 Новый платеж</div>
+        <form onsubmit="createPayment(event)">
+            <div class="form-group">
+                <label>От счета:</label>
+                <select id="paymentFrom" required>
+                    <option value="">Выберите счет</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>На счет:</label>
+                <select id="paymentTo" required>
+                    <option value="">Выберите счет</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Сумма:</label>
+                <input type="number" id="paymentAmount" placeholder="100" required>
+            </div>
+            <div class="form-group">
+                <label>Описание:</label>
+                <input type="text" id="paymentDescription" placeholder="Описание платежа" required>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn-submit">Отправить</button>
+                <button type="button" class="btn-cancel" onclick="closeModal('newPaymentModal')">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_URL = 'http://localhost:8080/api';
+    let currentUser = null;
+    let userAccounts = [];
+
+    // AUTH FUNCTIONS
+    function showRegister() {
+        document.getElementById('loginForm').classList.add('form-hidden');
+        document.getElementById('registerForm').classList.remove('form-hidden');
+    }
+
+    function showLogin() {
+        document.getElementById('registerForm').classList.add('form-hidden');
+        document.getElementById('loginForm').classList.remove('form-hidden');
+    }
+
+    function handleLogin(event) {
+        event.preventDefault();
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.token && data.user) {
+                    currentUser = data.user;
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('username', data.user.username);
+                    document.getElementById('loginUsername').value = '';
+                    document.getElementById('loginPassword').value = '';
+                    showMainApp();
+                } else {
+                    alert('❌ Ошибка входа: ' + (data.error || 'Неверные данные'));
+                }
+            })
+            .catch(err => {
+                alert('❌ Ошибка подключения: ' + err.message);
+            });
+        } catch (error) {
+            alert('❌ Ошибка: ' + error.message);
+        }
+    }
+
+    function handleRegister(event) {
+        event.preventDefault();
+        const fullName = document.getElementById('regFullName').value;
+        const username = document.getElementById('regUsername').value;
+        const email = document.getElementById('regEmail').value;
+        const password1 = document.getElementById('regPassword').value;
+        const password2 = document.getElementById('regPassword2').value;
+
+        if (password1 !== password2) {
+            alert('❌ Пароли не совпадают!');
+            return;
+        }
+
+        if (password1.length < 8) {
+            alert('❌ Пароль должен содержать минимум 8 символов!');
+            return;
+        }
+
+        try {
+            fetch(`${API_URL}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName, username, email, password: password1 })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success || data.message) {
+                    alert('✅ Аккаунт создан! Теперь войдите.');
+                    document.getElementById('regFullName').value = '';
+                    document.getElementById('regUsername').value = '';
+                    document.getElementById('regEmail').value = '';
+                    document.getElementById('regPassword').value = '';
+                    document.getElementById('regPassword2').value = '';
+                    showLogin();
+                } else {
+                    alert('❌ Ошибка регистрации: ' + (data.error || 'Неизвестная ошибка'));
+                }
+            })
+            .catch(err => {
+                alert('❌ Ошибка подключения: ' + err.message);
+            });
+        } catch (error) {
+            alert('❌ Ошибка: ' + error.message);
+        }
+    }
+
+    // APP FUNCTIONS
+    function showMainApp() {
+        document.getElementById('authPage').style.display = 'none';
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('topbarUsername').textContent = currentUser.username || 'Пользователь';
+        loadProfile();
+        loadAccounts();
+    }
+
+    function switchSection(sectionName, event) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById(sectionName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function logout() {
+        if (confirm('Вы уверены?')) {
+            localStorage.clear();
+            location.reload();
+        }
+    }
+
+    // PROFILE
+    function loadProfile() {
+        if (!currentUser) return;
+
+        document.getElementById('profileName').textContent = currentUser.fullName || currentUser.name || '-';
+        document.getElementById('profileEmail').textContent = currentUser.email || '-';
+        document.getElementById('profileUsername').textContent = currentUser.username || '-';
+        document.getElementById('profilePhone').textContent = currentUser.phone || '-';
+        document.getElementById('profileAddress').textContent = currentUser.address || '-';
+        document.getElementById('profileStatus').textContent = '✅ Активен';
+    }
+
+    // ACCOUNTS
+    function loadAccounts() {
+        const accountsList = document.getElementById('accountsList');
+
+        if (userAccounts.length === 0) {
+            accountsList.innerHTML = '<div class="empty-state"><p>📭 У вас нет счетов. Создайте первый счет!</p></div>';
+        } else {
+            let html = '';
+            userAccounts.forEach(account => {
+                html += `
+                    <div class="item-card">
+                        <div class="item-title">💳 ${account.accountType === 'CHECKING' ? 'Текущий счет' : 'Сберегательный счет'}</div>
+                        <div class="item-info">
+                            <div class="info-field">
+                                <span class="info-label">Номер счета</span>
+                                <span class="info-value">${account.accountNumber}</span>
+                            </div>
+                            <div class="info-field">
+                                <span class="info-label">Баланс</span>
+                                <span class="info-value">${account.currency} ${account.balance}</span>
+                            </div>
+                            <div class="info-field">
+                                <span class="info-label">Валюта</span>
+                                <span class="info-value">${account.currency}</span>
+                            </div>
+                            <div class="info-field">
+                                <span class="info-label">Статус</span>
+                                <span class="info-value">✅ Активен</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            accountsList.innerHTML = html;
+        }
+
+        updateStats();
+    }
+
+    function createAccount(event) {
+        event.preventDefault();
+        const type = document.getElementById('accountType').value;
+        const currency = document.getElementById('accountCurrency').value;
+
+        if (!type || !currency) {
+            alert('❌ Выберите тип счета и валюту!');
+            return;
+        }
+
+        const newAccount = {
+            id: Math.random(),
+            accountType: type,
+            currency: currency,
+            accountNumber: Math.random().toString().slice(2, 16).padEnd(16, '0'),
+            balance: 0,
+            status: 'ACTIVE'
+        };
+
+        userAccounts.push(newAccount);
+
+        document.getElementById('accountType').value = '';
+        document.getElementById('accountCurrency').value = '';
+        closeModal('newAccountModal');
+        loadAccounts();
+        alert('✅ Счет создан успешно!');
+    }
+
+    function createLoan(event) {
+        event.preventDefault();
+        const amount = document.getElementById('loanAmount').value;
+        const term = document.getElementById('loanTerm').value;
+        const accountId = document.getElementById('loanAccount').value;
+
+        if (!amount || !term || !accountId) {
+            alert('❌ Заполните все поля!');
+            return;
+        }
+
+        alert('✅ Заявка на кредит подана! Ожидайте рассмотрения.');
+        document.getElementById('loanAmount').value = '';
+        document.getElementById('loanTerm').value = '';
+        document.getElementById('loanAccount').value = '';
+        closeModal('newLoanModal');
+    }
+
+    function createDeposit(event) {
+        event.preventDefault();
+        const amount = document.getElementById('depositAmount').value;
+        const term = document.getElementById('depositTerm').value;
+        const accountId = document.getElementById('depositAccount').value;
+
+        if (!amount || !term || !accountId) {
+            alert('❌ Заполните все поля!');
+            return;
+        }
+
+        alert('✅ Депозит открыт успешно!');
+        document.getElementById('depositAmount').value = '';
+        document.getElementById('depositTerm').value = '';
+        document.getElementById('depositAccount').value = '';
+        closeModal('newDepositModal');
+    }
+
+    function createPayment(event) {
+        event.preventDefault();
+        const fromId = document.getElementById('paymentFrom').value;
+        const toId = document.getElementById('paymentTo').value;
+        const amount = document.getElementById('paymentAmount').value;
+        const description = document.getElementById('paymentDescription').value;
+
+        if (!fromId || !toId || !amount || !description) {
+            alert('❌ Заполните все поля!');
+            return;
+        }
+
+        const fromAccount = userAccounts.find(a => a.id == fromId);
+        const toAccount = userAccounts.find(a => a.id == toId);
+
+        if (!fromAccount || !toAccount) {
+            alert('❌ Выберите корректные счета');
+            return;
+        }
+
+        alert(`✅ Платеж на сумму ${amount} отправлен!`);
+        document.getElementById('paymentFrom').value = '';
+        document.getElementById('paymentTo').value = '';
+        document.getElementById('paymentAmount').value = '';
+        document.getElementById('paymentDescription').value = '';
+        closeModal('newPaymentModal');
+    }
+
+    // MODAL FUNCTIONS
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add('show');
+
+            if (modalId === 'newLoanModal' || modalId === 'newDepositModal' || modalId === 'newPaymentModal') {
+                const selects = modal.querySelectorAll('select');
+                selects.forEach(select => {
+                    if (select.id.includes('Account') || select.id.includes('From') || select.id.includes('To')) {
+                        populateAccountSelect(select);
+                    }
+                });
+            }
+        }
+    }
+
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.remove('show');
+        }
+    }
+
+    function populateAccountSelect(selectElement) {
+        selectElement.innerHTML = '<option value="">Выберите счет</option>';
+        if (userAccounts.length === 0) {
+            selectElement.innerHTML = '<option value="">Нет доступных счетов</option>';
+            return;
+        }
+
+        userAccounts.forEach(account => {
+            const option = document.createElement('option');
+            option.value = account.id;
+            option.textContent = `${account.accountType === 'CHECKING' ? 'Текущий' : 'Сберегательный'} - ${account.accountNumber} (${account.currency})`;
+            selectElement.appendChild(option);
+        });
+    }
+
+    function updateStats() {
+        document.getElementById('statsAccounts').textContent = userAccounts.length;
+        let balance = userAccounts.reduce((sum, a) => sum + a.balance, 0);
+        document.getElementById('statsBalance').textContent = '$' + balance.toFixed(2);
+    }
+
+    window.addEventListener('click', (event) => {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('show');
+        }
+    });
+
+    window.addEventListener('load', () => {
+        const token = localStorage.getItem('token');
+        if (token) {
+            const username = localStorage.getItem('username');
+
+            try {
+                fetch(`${API_URL}/users/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.user || data.id) {
+                        currentUser = data.user || data;
+                        showMainApp();
+                    } else {
+                        localStorage.clear();
+                        location.reload();
+                    }
+                })
+                .catch(err => {
+                    console.error('Ошибка загрузки профиля:', err);
+                    localStorage.clear();
+                    location.reload();
+                });
+            } catch (error) {
+                console.error('Ошибка:', error);
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    });
+</script>
+</body>
+</html>

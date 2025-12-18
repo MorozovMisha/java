@@ -1,0 +1,41 @@
+[2025-12-18 18:08:19] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:08:19] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:08:19] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:08:19] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:08:19] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:08:19] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:30:24] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:30:24] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:30:24] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:30:24] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:30:24] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:30:24] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:30:55] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
+[2025-12-18 18:45:21] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
+[2025-12-18 18:45:23] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:45:23] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:45:23] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:45:23] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:45:23] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:45:23] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:45:29] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:45:29] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:50:34] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
+[2025-12-18 18:50:36] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:50:36] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:50:36] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:50:36] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:50:36] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:50:36] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:50:41] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:50:41] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:51:15] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:51:15] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:51:15] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:51:15] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:51:15] ERROR - Ошибка входа - Аккаунт заблокирован
+[2025-12-18 18:51:15] ERROR - Ошибка обработки запроса - too many bytes to write to stream
+[2025-12-18 18:51:23] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
+[2025-12-18 18:51:37] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
+[2025-12-18 18:51:48] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
+[2025-12-18 22:01:59] ERROR - Ошибка регистрации - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: java.util.HashMap["user"]->com.bankmanager.models.User["createdAt"])
